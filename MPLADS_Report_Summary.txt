@@ -1,0 +1,7 @@
+KARNATAKA MPLADS REPORT
+Generated: 2026-12-02 13:09:27.036112
+Constituency: All
+Total records: 5563
+Recommended: 5553
+Sanctioned: 3015
+Completed: 913
