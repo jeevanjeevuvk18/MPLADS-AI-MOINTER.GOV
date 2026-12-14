@@ -22,9 +22,42 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
 BASE = Path(__file__).resolve().parent
-ASSETS = BASE / "assets"
+
+# Automatically find photos in assets, assest, images,
+# or nested folders extracted from the ZIP.
+def find_asset(filename):
+    possible_folders = [
+        BASE / "assets",
+        BASE / "assest",
+        BASE / "images",
+        BASE / "image",
+        BASE
+    ]
+
+    for folder in possible_folders:
+        candidate = folder / filename
+        if candidate.is_file():
+            return candidate
+
+    # Search nested folders too; case-insensitive filename match.
+    try:
+        for candidate in BASE.rglob("*"):
+            if (
+                candidate.is_file()
+                and candidate.name.lower() == filename.lower()
+            ):
+                return candidate
+    except Exception:
+        pass
+
+    return None
+
+
+
+
+
+
 DB_PATH = BASE / "mplads_feedback.db"
 
 DATA_FILES = {
