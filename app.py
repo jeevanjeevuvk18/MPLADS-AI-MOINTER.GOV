@@ -2,6 +2,7 @@ import io
 import math
 import sqlite3
 import hashlib
+import requests
 from datetime import datetime
 from pathlib import Path
 
@@ -85,6 +86,61 @@ def find_asset(filename):
     except Exception:
         pass
     return None
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def commons_image_url(search_term, width=900):
+    """Find a relevant Wikimedia Commons photograph at runtime; no asset upload needed."""
+    api = "https://commons.wikimedia.org/w/api.php"
+    headers = {"User-Agent": "KarnatakaMPLADSStudentProject/1.0 (Streamlit app)"}
+    try:
+        search = requests.get(
+            api,
+            params={
+                "action": "query", "format": "json", "list": "search",
+                "srnamespace": 6, "srlimit": 12,
+                "srsearch": f'filetype:bitmap "{search_term}"',
+            },
+            headers=headers, timeout=12,
+        )
+        search.raise_for_status()
+        results = search.json().get("query", {}).get("search", [])
+        titles = [item.get("title") for item in results if item.get("title")]
+        if not titles:
+            return None
+        details = requests.get(
+            api,
+            params={
+                "action": "query", "format": "json", "prop": "imageinfo",
+                "iiprop": "url", "iiurlwidth": width,
+                "titles": "|".join(titles[:8]),
+            },
+            headers=headers, timeout=12,
+        )
+        details.raise_for_status()
+        pages = details.json().get("query", {}).get("pages", {})
+        for item in pages.values():
+            info = (item.get("imageinfo") or [{}])[0]
+            url = info.get("thumburl") or info.get("url")
+            if url and url.startswith("https://"):
+                return url
+    except Exception:
+        return None
+    return None
+
+
+def show_photo(local_filename, search_term, caption=None, height=None):
+    """Prefer a user-provided local image, otherwise fetch a Commons image."""
+    local = find_asset(local_filename)
+    if local:
+        st.image(str(local), caption=caption, use_container_width=True)
+        return True
+    url = commons_image_url(search_term)
+    if url:
+        st.image(url, caption=caption, use_container_width=True)
+        return True
+    st.info(f"Image unavailable right now: {caption or search_term}. The app will retry automatically.")
+    return False
 
 
 def safe_read_csv(path):
@@ -442,12 +498,9 @@ def render_header(subtitle="Project lifecycle · financial intelligence · field
             unsafe_allow_html=True,
         )
     with right:
-        hero = find_asset("hero.jpg")
-        if hero:
-            st.image(str(hero), use_container_width=True)
-        else:
+        if not show_photo("hero.jpg", "Vidhana Soudha Bengaluru Karnataka", "Vidhana Soudha · Karnataka"):
             st.markdown(
-                f"<div class='info-strip'><b>KARNATAKA</b><br>Public infrastructure monitoring</div>",
+                "<div class='info-strip'><b>KARNATAKA</b><br>Public infrastructure monitoring</div>",
                 unsafe_allow_html=True,
             )
 
@@ -456,18 +509,10 @@ def render_leadership():
     st.markdown("<div class='section-kicker'>Leadership & public administration</div>", unsafe_allow_html=True)
     a, b, c = st.columns([1, 1, 2.8])
     with a:
-        photo = find_asset("cm.jpg")
-        if photo:
-            st.image(str(photo), use_container_width=True)
-        else:
-            st.caption("Optional image: assets/cm.jpg")
+        show_photo("cm.jpg", "D K Shivakumar Deputy Chief Minister Karnataka", "D. K. Shivakumar")
         st.markdown("<div class='leader-name'>D. K. Shivakumar</div><div class='leader-role'>Deputy Chief Minister of Karnataka</div>", unsafe_allow_html=True)
     with b:
-        photo = find_asset("minister.jpg")
-        if photo:
-            st.image(str(photo), use_container_width=True)
-        else:
-            st.caption("Optional image: assets/minister.jpg")
+        show_photo("minister.jpg", "Satish Jarkiholi Karnataka minister", "Satish Jarkiholi")
         st.markdown("<div class='leader-name'>Satish Jarkiholi</div><div class='leader-role'>Minister for Public Works Department</div>", unsafe_allow_html=True)
     with c:
         st.markdown("""<div class="info-strip"><b>Public infrastructure monitoring</b><br>
@@ -478,21 +523,21 @@ def render_leadership():
 def render_gallery():
     st.markdown("<div class='section-kicker'>Infrastructure development gallery</div>", unsafe_allow_html=True)
     items = [
-        ("National and state highways", "g1.jpg"), ("Rural road development", "g2.jpg"),
-        ("Bridges and connectivity", "g3.jpg"), ("Government school buildings", "g4.jpg"),
-        ("Healthcare infrastructure", "g5.jpg"), ("Road construction activity", "g6.jpg"),
-        ("Bridge construction", "g7.jpg"), ("Road widening projects", "g8.jpg"),
-        ("Infrastructure site inspection", "g9.jpg"),
+        ("National and state highways", "g1.jpg", "India national highway aerial road"),
+        ("Rural road development", "g2.jpg", "rural road construction India"),
+        ("Bridges and connectivity", "g3.jpg", "bridge infrastructure India"),
+        ("Government school buildings", "g4.jpg", "government school building India"),
+        ("Healthcare infrastructure", "g5.jpg", "public hospital building India"),
+        ("Road construction activity", "g6.jpg", "road construction workers India"),
+        ("Bridge construction", "g7.jpg", "bridge construction infrastructure"),
+        ("Road widening projects", "g8.jpg", "road widening highway construction India"),
+        ("Infrastructure site inspection", "g9.jpg", "civil engineering infrastructure site inspection"),
     ]
     for start in range(0, len(items), 3):
         cols = st.columns(3)
-        for col, (caption, filename) in zip(cols, items[start:start + 3]):
+        for col, (caption, filename, search_term) in zip(cols, items[start:start + 3]):
             with col:
-                photo = find_asset(filename)
-                if photo:
-                    st.image(str(photo), caption=caption, use_container_width=True)
-                else:
-                    st.caption(f"Optional gallery image: assets/{filename}")
+                show_photo(filename, search_term, caption)
     st.caption("Representative infrastructure photographs; not project-specific completion evidence.")
 
 
