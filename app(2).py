@@ -27,39 +27,38 @@ def uri(name):
     return IMAGES[name]
 
 st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap');
-.stApp{{background:{IV};color:{DG};font-family:'DM Sans','Noto Sans Kannada',sans-serif;font-size:15px}}
-h1,h2{{font-family:'Libre Baskerville',Georgia,serif!important;color:{G}!important;letter-spacing:-.02em}}
-h3{{font-family:Manrope,sans-serif!important;color:{G}!important}}
+.stApp{{background:{IV};color:{DG};font-family:'Segoe UI',Arial,sans-serif;font-size:15px}}
+h1,h2{{font-family:Georgia,'Times New Roman',serif!important;color:{G}!important;letter-spacing:-.02em}}
+h3{{font-family:'Segoe UI',Arial,sans-serif!important;color:{G}!important;font-weight:700!important}}
 [data-testid=stSidebar]{{background:{G}}} [data-testid=stSidebar] *{{color:{IV}}}
 [data-testid=stSidebar] [data-testid=stFileUploader] *{{color:{DG}}}
-.stApp p,.stApp label,.stApp button,.stApp input,.stApp textarea,.stApp [data-testid=stMarkdownContainer]{{font-family:'DM Sans','Noto Sans Kannada',sans-serif}}
+.stApp p,.stApp label,.stApp button,.stApp input,.stApp textarea{{font-family:'Segoe UI',Arial,sans-serif}}
 h2{{border-bottom:3px solid {GO};padding-bottom:6px}}
-.head h1{{font-family:'Libre Baskerville',Georgia,serif!important;letter-spacing:.015em}}
-.head b{{font-family:Manrope,sans-serif;color:{SG};letter-spacing:.08em;font-size:.85rem}}
-[data-testid=stMetricValue]{{font-family:Manrope,sans-serif;font-weight:800;color:{G};font-size:1.6rem}}
+.head h1{{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:.01em}}
+.head b{{font-family:'Segoe UI',Arial,sans-serif;color:{SG};letter-spacing:.08em;font-size:.85rem}}
+[data-testid=stMetricValue]{{font-family:'Segoe UI',Arial,sans-serif;font-weight:800;color:{G};font-size:1.6rem}}
 [data-testid=stPlotlyChart]{{border:1px solid {GO};border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(16,45,37,.10)}}
 .head{{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;text-align:center;gap:12px}}
 .head img{{max-width:100%;max-height:110px;justify-self:center}}
 .head h1{{margin:0;font-size:clamp(1.3rem,3.4vw,2.8rem)}}
 .hero{{border-radius:22px;overflow:hidden;margin:18px 0;background:{G};border-bottom:5px solid {GO};box-shadow:0 10px 28px rgba(16,45,37,.22)}}
-.hero img{{width:100%;height:clamp(230px,34vw,390px);object-fit:cover;object-position:center 48%;display:block;image-rendering:auto}}
+.hero img{{width:100%;height:clamp(230px,30vw,340px);object-fit:cover;object-position:center 54%;display:block;filter:brightness(1.04) contrast(1.04)}}
 .hero .txt{{padding:22px 34px 24px;border-top:3px solid {GO}}}
-.hero .title{{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(1.4rem,3.2vw,2.5rem);color:#fff;line-height:1.25}}
+.hero .title{{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(1.4rem,3.2vw,2.5rem);color:#fff;line-height:1.25}}
 .hero p{{color:{GO};font-weight:600;margin:10px 0 0}}
 .grid{{display:grid;gap:22px;margin-bottom:24px}}
-.lead{{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:28px;max-width:560px;margin:0 auto 26px}}
+.lead{{grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;gap:24px;max-width:460px;margin:0 auto 24px}}
 .lead h3{{font-size:1rem!important}} .lead p{{font-size:.8rem!important;padding-inline:10px!important}}
 .gal{{grid-template-columns:repeat(3,1fr)}}
 .card{{background:#fff;border:1px solid rgba(23,61,50,.16);outline:1px solid rgba(214,181,109,.72);outline-offset:3px;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 7px 22px rgba(16,45,37,.08);transition:transform .2s,box-shadow .2s}}
 .card:hover{{transform:translateY(-3px);box-shadow:0 11px 26px rgba(16,45,37,.13)}}
-.lead img{{width:100%;height:245px;object-fit:contain;object-position:center bottom;background:#fff;padding:8px 8px 0}}
+.lead img{{width:100%;height:178px;object-fit:contain;object-position:center bottom;background:#fff;padding:7px 8px 0}}
 .gal img{{width:100%;aspect-ratio:10/7;object-fit:cover}}
-.card h3{{margin:0;padding:12px 12px 2px;font-size:1.02rem;line-height:1.35}} .card p{{padding:4px 15px 15px;margin:0;font-size:.86rem;line-height:1.5}}
+.card h3{{margin:0;padding:10px 10px 2px;font-size:1rem;line-height:1.35}} .card p{{padding:4px 12px 13px;margin:0;font-size:.82rem;line-height:1.45}}
 .role{{color:#8a6a24;font-weight:600}}
 [data-testid=stMetric]{{background:#fff;border-left:5px solid {GO};border-radius:12px;padding:12px}}
-@media(max-width:700px){{.gal{{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}.lead{{grid-template-columns:repeat(2,minmax(0,190px));gap:16px}}.lead img{{height:215px}}.head{{grid-template-columns:60px 1fr 50px}}.hero .txt{{padding:17px 20px 19px}}}}
-@media(max-width:430px){{.gal{{grid-template-columns:1fr}}.lead{{grid-template-columns:repeat(2,minmax(0,1fr))}}.lead img{{height:190px}}}}
+@media(max-width:700px){{.gal{{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}.lead{{grid-template-columns:repeat(2,minmax(0,170px));gap:14px}}.lead img{{height:160px}}.head{{grid-template-columns:60px 1fr 50px}}.hero .txt{{padding:17px 20px 19px}}}}
+@media(max-width:430px){{.gal{{grid-template-columns:1fr}}.lead{{grid-template-columns:repeat(2,minmax(0,1fr))}}.lead img{{height:145px}}}}
 </style>""", unsafe_allow_html=True)
 
 COLS = ["district","category","status","year","month","allocated","released","spent","progress"]
@@ -94,46 +93,47 @@ st.markdown(f"""<div class=head><img src="{uri('emblem.jpg')}" alt="Karnataka em
 <img src="{uri('map.png')}" alt="Karnataka map"></div>""", unsafe_allow_html=True)
 
 def style(f, title):
-    """Apply one consistent, presentation-ready visual system to every chart."""
+    """Consistent, presentation-ready styling for all analytics charts."""
     f.update_layout(
         title=dict(text=title, x=.035, xanchor="left",
-                   font=dict(family="Manrope, sans-serif", size=17, color=G)),
-        height=405, paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-        font=dict(family="DM Sans, sans-serif", color=DG, size=12),
-        margin=dict(l=38, r=28, t=68, b=58),
+                   font=dict(family="Segoe UI, Arial, sans-serif", size=17, color=G)),
+        height=380, paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
+        font=dict(family="Segoe UI, Arial, sans-serif", color=DG, size=12),
+        margin=dict(l=38, r=28, t=66, b=58),
         legend=dict(orientation="h", y=-.22, x=0, title=None,
                     font=dict(size=11), bgcolor="rgba(255,255,255,0)"),
         hoverlabel=dict(bgcolor=DG, bordercolor=GO,
-                        font=dict(color=IV, family="DM Sans, sans-serif", size=12)),
-        hovermode="closest", transition_duration=250,
-        uniformtext_minsize=10, uniformtext_mode="hide",
-        bargap=.28, bargroupgap=.12,
+                        font=dict(color=IV, family="Segoe UI, Arial, sans-serif", size=12)),
+        hovermode="closest", bargap=.30, bargroupgap=.12,
     )
     f.update_xaxes(showgrid=False, linecolor="#D8D3C5", ticks="outside",
-                   tickfont=dict(size=11, color="#53665D"), automargin=True)
+                   tickfont=dict(size=10, color="#53665D"), automargin=True)
     f.update_yaxes(gridcolor="#EAE7DE", gridwidth=1, zeroline=False,
-                   tickfont=dict(size=11, color="#53665D"), automargin=True)
+                   tickfont=dict(size=10, color="#53665D"), automargin=True)
     for trace in f.data:
         if trace.type == "bar":
-            trace.update(marker_line=dict(color="#FFFFFF", width=1.2),
-                         opacity=.94, cliponaxis=False)
-            trace.update(texttemplate="%{y:,.0f}" if trace.orientation != "h" else "%{x:,.0f}",
-                         textposition="outside", textfont=dict(size=10, color=DG))
+            trace.update(marker_line=dict(color="#FFFFFF", width=1.2), opacity=.94,
+                         cliponaxis=False)
+            if trace.orientation == "h":
+                trace.update(texttemplate="%{x:,.0f}", textposition="outside",
+                             textfont=dict(size=10, color=DG))
+            else:
+                trace.update(texttemplate="%{y:,.0f}", textposition="outside",
+                             textfont=dict(size=10, color=DG))
         elif trace.type == "pie":
             trace.update(marker_line=dict(color="#FFFFFF", width=2),
-                         textinfo="percent", textfont=dict(size=12, color=DG),
-                         sort=False, direction="clockwise")
+                         textinfo="percent", textfont=dict(size=12, color=DG), sort=False)
         elif trace.type == "scatter" and "lines" in (trace.mode or ""):
-            trace.update(line=dict(width=3.2, shape="spline"),
+            trace.update(line=dict(width=3, shape="spline"),
                          marker=dict(size=8, line=dict(width=2, color="#FFFFFF")))
         elif trace.type == "scatter":
-            trace.update(marker=dict(size=11, opacity=.82,
+            trace.update(marker=dict(size=10, opacity=.82,
                                      line=dict(width=1.5, color="#FFFFFF")))
     if f.data and f.data[0].type == "pie" and getattr(f.data[0], "hole", 0):
         total = sum(f.data[0].values)
         f.add_annotation(text=f"<b>{total:,.0f}</b><br><span style='font-size:10px'>TOTAL</span>",
                           x=.5, y=.5, showarrow=False,
-                          font=dict(size=17, color=G, family="Manrope, sans-serif"))
+                          font=dict(size=17, color=G, family="Segoe UI, Arial, sans-serif"))
     return f
 
 def charts():
