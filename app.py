@@ -53,11 +53,6 @@ def find_asset(filename):
 
     return None
 
-
-
-
-
-
 DB_PATH = BASE / "mplads_feedback.db"
 
 DATA_FILES = {
@@ -901,23 +896,22 @@ def render_header(subtitle="Project lifecycle · financial intelligence · field
     a, b = st.columns([4.5, 1.5], vertical_alignment="center")
 
     with a:
-        st.markdown(f"""
+        st.markdown("""
         <div class="hero">
             <div class="section-kicker" style="color:#D9BD82">
                 Government development monitoring · Karnataka
             </div>
             <h1>🏛️ MPLADS INTELLIGENCE</h1>
-            <p>{subtitle}</p>
+            <p>""" + subtitle + """</p>
         </div>
         """, unsafe_allow_html=True)
 
     with b:
-        hero = ASSETS / "hero.jpg"
-
-        if hero.exists():
+        hero = find_asset("hero.jpg")
+        if hero:
             st.image(str(hero), use_container_width=True)
         else:
-            st.info("Add assets/hero.jpg")
+            st.warning("Vidhana Soudha image not found. Check hero.jpg.")
 
 
 def render_leadership():
@@ -930,10 +924,11 @@ def render_leadership():
     a, b, c = st.columns([1, 1, 2.8])
 
     with a:
-        photo = ASSETS / "cm.jpg"
-
-        if photo.exists():
+        photo = find_asset("cm.jpg")
+        if photo:
             st.image(str(photo), use_container_width=True)
+        else:
+            st.warning("Missing cm.jpg")
 
         st.markdown(
             "<div class='leader-name'>D. K. Shivakumar</div>"
@@ -942,10 +937,11 @@ def render_leadership():
         )
 
     with b:
-        photo = ASSETS / "minister.jpg"
-
-        if photo.exists():
+        photo = find_asset("minister.jpg")
+        if photo:
             st.image(str(photo), use_container_width=True)
+        else:
+            st.warning("Missing minister.jpg")
 
         st.markdown(
             "<div class='leader-name'>Satish Jarkiholi</div>"
@@ -958,8 +954,7 @@ def render_leadership():
         <div class="info-strip">
             <b>Public infrastructure monitoring</b><br>
             Track recommendations, sanctions, completion records,
-            financial indicators and field-review signals using
-            the supplied MPLADS datasets.
+            financial indicators and field-review signals.
         </div>
         """, unsafe_allow_html=True)
 
@@ -984,31 +979,30 @@ def render_gallery():
     ]
 
     for start in range(0, len(items), 3):
-
         cols = st.columns(3)
 
         for col, (title, filename) in zip(
-            cols,
-            items[start:start + 3]
+            cols, items[start:start + 3]
         ):
-
             with col:
-                path = ASSETS / filename
+                photo = find_asset(filename)
 
-                if path.exists():
+                if photo:
                     st.image(
-                        str(path),
+                        str(photo),
                         caption=title,
                         use_container_width=True
                     )
                 else:
-                    st.warning(f"Missing image: assets/{filename}")
+                    st.error(
+                        f"Image not found: {filename}. "
+                        "Upload it into your GitHub repository."
+                    )
 
     st.caption(
-        "Representative infrastructure photographs. "
-        "They are not proof that the pictured works were funded by MPLADS."
+        "Representative infrastructure photographs; "
+        "not project-specific completion evidence."
     )
-
 
 # ============================================================
 # 8. MODULE: OVERVIEW
